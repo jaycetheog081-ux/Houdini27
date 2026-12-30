@@ -177,7 +177,7 @@ struct TweaksView: View {
         .houdiniScreen()
     }
 
-    private func tweakSection<Content: View>(_ title: String, icon: String, tint: Color, @ViewBuilder content: () -> Content) -> some View {
+    private func tweakSection<Content: View>(_ title: String, icon: String, tint: Color, @ViewBuilder content: @escaping () -> Content) -> some View {
         HoudiniCard(padding: 12) {
             VStack(alignment: .leading, spacing: 8) {
                 HoudiniCardHeader(title: title, systemImage: icon, tint: tint)
