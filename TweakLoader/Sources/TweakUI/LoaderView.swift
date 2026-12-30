@@ -96,7 +96,7 @@ private enum Sheet: Identifiable {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
         .background { TweakBackdrop() }
-        .fontDesign(.rounded)
+        .environment(\.font, .system(.body, design: .rounded))
         .tint(TweakTheme.accent)
         .preferredColorScheme(.dark)
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -399,7 +399,7 @@ private enum Sheet: Identifiable {
             .environment(\.defaultMinListRowHeight, 48)
             .scrollContentBackground(.hidden)
             .background { TweakBackdrop() }
-            .fontDesign(.rounded)
+            .environment(\.font, .system(.body, design: .rounded))
             .tint(TweakTheme.accent)
             .preferredColorScheme(.dark)
             .navigationTitle("Host Controls")

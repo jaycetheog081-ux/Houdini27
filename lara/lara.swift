@@ -86,7 +86,7 @@ struct lara: App {
             }
             .environmentObject(mgr)
             .tint(HoudiniTheme.accent)
-            .fontDesign(.rounded)
+            .environment(\.font, .system(.body, design: .rounded))
             .preferredColorScheme(.dark)
             .overlay {
                 if mgr.showrespring {

@@ -15,7 +15,7 @@ inside the app. No integration with lara, device services or code injection is r
 
 ### Try it
 
-- Switch on Snow, IconShapes, IconBounce, Cylinder or Gravity. Tap a row for
+- Switch on Snow, IconShapes, IconBounce, Cylinder, Gravity or MilkyWay. Tap a row for
   inline settings. Edits update the draft and live preview immediately without
   calling the host. When unapplied changes are present, use **Apply Changes**
   to save and commit to the host or **Revert** to discard draft edits. Use the

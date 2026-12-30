@@ -239,7 +239,9 @@ struct HoudiniStatusPill: View {
 }
 
 struct HoudiniActionButton: View {
-    enum Style { case primary, secondary, danger }
+    enum Style: Equatable {
+        case primary, secondary, danger
+    }
 
     let title: String
     let systemImage: String
@@ -374,7 +376,7 @@ extension View {
     func houdiniScreen() -> some View {
         self
             .background { HoudiniBackground() }
-            .fontDesign(.rounded)
+            .environment(\.font, .system(.body, design: .rounded))
             .tint(HoudiniTheme.accent)
             .preferredColorScheme(.dark)
     }
@@ -384,7 +386,7 @@ extension View {
         self
             .scrollContentBackground(.hidden)
             .background { HoudiniBackground() }
-            .fontDesign(.rounded)
+            .environment(\.font, .system(.body, design: .rounded))
             .tint(HoudiniTheme.accent)
             .preferredColorScheme(.dark)
     }
