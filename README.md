@@ -118,7 +118,7 @@ certificate is still required for standard sideloading).
 ### Build from source (macOS with Xcode)
 
 ```sh
-brew install ldid
+# ldid is optional; the build script falls back to ad-hoc codesign when absent
 ./scripts/build_ipa.sh
 # output: build/lara.ipa
 ```

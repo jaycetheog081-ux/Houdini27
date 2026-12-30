@@ -33,14 +33,6 @@ jobs:
       - name: show xcode version
         run: xcodebuild -version
 
-      - name: install ldid
-        timeout-minutes: 12
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: "1"
-          HOMEBREW_NO_ANALYTICS: "1"
-          HOMEBREW_NO_INSTALL_CLEANUP: "1"
-        run: brew install ldid
-
       - name: build
         run: |
           chmod +x scripts/build_ipa.sh

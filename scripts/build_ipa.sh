@@ -39,11 +39,16 @@ cp -R "$APP_PATH" "$PWD/build/Payload/"
 
 plutil -replace UIFileSharingEnabled -bool YES "$PWD/build/Payload/lara.app/Info.plist"
 
-if ! command -v ldid >/dev/null 2>&1; then
-  echo "ERROR: ldid not installed. Install with: brew install ldid" >&2
-  exit 1
+# Embed the entitlements. Prefer ldid when present, otherwise use Xcode's
+# ad-hoc codesign so CI does not depend on a slow Homebrew download.
+if command -v ldid >/dev/null 2>&1; then
+  ldid -SConfig/lara.entitlements "$PWD/build/Payload/lara.app/lara"
+else
+  echo "ldid not found; signing with codesign (ad-hoc + entitlements)"
+  codesign --force --sign - --timestamp=none \
+    --entitlements Config/lara.entitlements \
+    "$PWD/build/Payload/lara.app/lara"
 fi
-ldid -SConfig/lara.entitlements "$PWD/build/Payload/lara.app/lara"
 (cd "$PWD/build" && /usr/bin/zip -qry lara.ipa Payload)
 
 echo
