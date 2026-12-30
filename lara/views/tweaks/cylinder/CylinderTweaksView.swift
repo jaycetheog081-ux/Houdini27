@@ -103,6 +103,7 @@ struct CylinderTweaksView: View {
                 }
             }
             .navigationTitle("Cylinder")
+            .houdiniListScreen()
             .onAppear {
                 if catalog.effects.isEmpty && !catalog.loading {
                     catalog.reload()

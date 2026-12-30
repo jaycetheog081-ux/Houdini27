@@ -26,6 +26,7 @@ struct HideNewAppDotsView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Hide New App Dots")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

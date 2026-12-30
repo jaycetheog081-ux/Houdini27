@@ -92,6 +92,7 @@ struct VarCleanView: View {
             }
         }
         .navigationTitle("VarClean")
+        .houdiniListScreen()
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {

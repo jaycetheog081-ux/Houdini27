@@ -73,6 +73,7 @@ struct CylinderScriptViewerView: View {
             }
         }
         .navigationTitle(effect.name)
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

@@ -159,6 +159,7 @@ struct QuickLoaderView: View {
             }
         }
         .navigationTitle("QuickLoader")
+        .houdiniListScreen()
         .onAppear {
             loadFromStore()
         }
@@ -177,6 +178,7 @@ struct QuickLoaderView: View {
                     .autocorrectionDisabled()
                     .padding(4)
                     .navigationTitle("Edit Script")
+                    .houdiniListScreen()
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {

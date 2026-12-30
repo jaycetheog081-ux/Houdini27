@@ -80,6 +80,7 @@ struct InstallerView: View {
         }
         .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always))
         .navigationTitle("Installer")
+        .houdiniListScreen()
         .onAppear {
             store.seedDefaultRepos()
         }

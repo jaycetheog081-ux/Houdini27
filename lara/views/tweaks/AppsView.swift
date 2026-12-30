@@ -285,6 +285,7 @@ struct AppsView: View {
             }
         }
         .navigationTitle("3 App Bypass")
+        .houdiniListScreen()
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {

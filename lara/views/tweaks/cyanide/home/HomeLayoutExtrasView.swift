@@ -53,6 +53,7 @@ struct HomeLayoutExtrasView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Home Layout Extras")
+        .houdiniListScreen()
         .onAppear {
             CyanideHomeRuntime.bootstrap()
             ch_layout_prepare_device_info()

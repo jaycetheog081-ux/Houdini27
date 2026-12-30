@@ -75,6 +75,7 @@ struct TendiesView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Tendies Wallpapers")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             reloadAdded()

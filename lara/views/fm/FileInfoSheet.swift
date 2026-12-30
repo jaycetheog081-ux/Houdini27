@@ -107,6 +107,7 @@ struct santanderinfosheet: View {
                 }
             }
             .navigationTitle("File Info")
+            .houdiniListScreen()
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: {
@@ -140,6 +141,7 @@ struct santandernamesheet: View {
                 }
             }
             .navigationTitle(title)
+            .houdiniListScreen()
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 if name.isEmpty {
@@ -188,6 +190,7 @@ struct santandernewfilesheet: View {
                 }
             }
             .navigationTitle("Create File")
+            .houdiniListScreen()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -224,6 +227,7 @@ struct santanderchmodsheet: View {
                 }
             }
             .navigationTitle("Chmod")
+            .houdiniListScreen()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -263,6 +267,7 @@ struct santanderchownsheet: View {
                 }
             }
             .navigationTitle("Chown")
+            .houdiniListScreen()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

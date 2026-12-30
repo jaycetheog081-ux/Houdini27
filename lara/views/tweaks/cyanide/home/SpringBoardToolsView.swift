@@ -78,6 +78,7 @@ struct SpringBoardToolsView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("SpringBoard Tools")
+        .houdiniListScreen()
         .onAppear {
             CyanideHomeRuntime.bootstrap()
             loadItems()

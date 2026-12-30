@@ -48,6 +48,7 @@ struct StageStripView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Stage Strip")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             running = cy_stagestrip_running()

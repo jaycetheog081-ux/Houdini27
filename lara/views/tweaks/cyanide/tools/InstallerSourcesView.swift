@@ -103,6 +103,7 @@ struct InstallerSourcesView: View {
             }
         }
         .navigationTitle("Sources")
+        .houdiniListScreen()
         .onAppear {
             store.seedDefaultRepos()
         }
@@ -179,5 +180,6 @@ struct InstallerSourceDetailView: View {
             }
         }
         .navigationTitle(store.source(for: url)?.repoName ?? "Source")
+        .houdiniListScreen()
     }
 }

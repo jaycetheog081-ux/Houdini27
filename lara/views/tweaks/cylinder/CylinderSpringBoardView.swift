@@ -154,6 +154,7 @@ struct CylinderSpringBoardView: View {
             }
         }
         .navigationTitle("SpringBoard Apply & Hooks")
+        .houdiniListScreen()
         .onAppear {
             hookInstalled = mgr.rcready ? CylinderSpringBoardBridge.visibilityInstalled : false
         }

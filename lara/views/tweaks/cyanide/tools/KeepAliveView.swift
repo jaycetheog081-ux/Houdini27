@@ -46,5 +46,6 @@ struct KeepAliveView: View {
             }
         }
         .navigationTitle("Keep Alive")
+        .houdiniListScreen()
     }
 }

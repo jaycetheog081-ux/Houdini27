@@ -79,6 +79,7 @@ struct StatBarView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("StatBar")
+        .houdiniListScreen()
         .onDisappear { timer?.invalidate(); timer = nil }
         .onChange(of: mgr.rcready) { ready in
             if !ready { timer?.invalidate(); timer = nil; running = false }

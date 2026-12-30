@@ -147,6 +147,7 @@ struct SpringBoardView: View {
                 }
             }
             .navigationTitle("SpringBoard Tools")
+            .houdiniListScreen()
             .onAppear {
                 load()
             }

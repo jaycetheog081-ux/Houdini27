@@ -77,6 +77,7 @@ struct OffsetManagementView: View {
             }
         }
         .navigationTitle("Offsets")
+        .houdiniListScreen()
         .onAppear(perform: initoffs)
         .onChange(of: focusedoff) { current in
             if lastfocused != nil && lastfocused != current {

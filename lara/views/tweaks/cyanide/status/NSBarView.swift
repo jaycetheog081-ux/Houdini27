@@ -75,6 +75,7 @@ struct NSBarView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("NSBar")
+        .houdiniListScreen()
         .onDisappear { timer?.invalidate(); timer = nil }
         .onChange(of: mgr.rcready) { ready in
             if !ready { timer?.invalidate(); timer = nil; running = false }

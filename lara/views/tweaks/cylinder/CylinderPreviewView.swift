@@ -182,6 +182,7 @@ struct CylinderPreviewView: View {
             }
         }
         .navigationTitle("Lua Preview")
+        .houdiniListScreen()
         .onAppear {
             lastSignature = signature
             rebuildAndRun()

@@ -239,6 +239,7 @@ struct PasscodeView: View {
             }
             .headerProminence(.increased)
             .navigationTitle("Passcode Theme")
+            .houdiniListScreen()
             .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $showImagePicker) { keyId in
                 ImagePicker(imageData: $selectedKeys[keyId])

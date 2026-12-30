@@ -89,6 +89,7 @@ struct SnowBoardLiteView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("SnowBoard Lite")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             reloadManifest()

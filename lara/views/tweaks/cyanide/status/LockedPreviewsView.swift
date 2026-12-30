@@ -48,6 +48,7 @@ struct LockedPreviewsView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Locked App Previews")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             relockPending = cy_lockedpreviews_relock_pending()

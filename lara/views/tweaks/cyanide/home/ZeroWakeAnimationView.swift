@@ -26,6 +26,7 @@ struct ZeroWakeAnimationView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Zero Wake Animation")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

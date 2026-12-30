@@ -26,6 +26,7 @@ struct DoubleTapToLockView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Double-Tap to Lock")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

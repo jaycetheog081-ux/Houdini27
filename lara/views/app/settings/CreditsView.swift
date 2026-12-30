@@ -141,6 +141,7 @@ struct CreditsView: View {
                 }
             }
             .navigationTitle("Credits")
+            .houdiniListScreen()
         }
     }
 }

@@ -90,6 +90,7 @@ struct CylinderFormulasView: View {
             }
         }
         .navigationTitle("Formulas")
+        .houdiniListScreen()
         .alert("Create Formula", isPresented: $showCreateAlert) {
             TextField("Formula name", text: $newName)
             Button("Create") {

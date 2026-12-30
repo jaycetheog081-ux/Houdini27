@@ -249,6 +249,7 @@ struct FontPicker: View {
                 }
             }
             .navigationTitle("Font Overwrite")
+            .houdiniListScreen()
             .task {
                 await repostore.refreshrepos()
             }
@@ -549,6 +550,7 @@ struct FontRepoView: View {
                 }
             }
             .navigationTitle("Font Repos")
+            .houdiniListScreen()
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {

@@ -70,6 +70,7 @@ struct DarkBoardView: View {
             }
         }
         .navigationTitle("DarkBoard")
+        .houdiniListScreen()
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button(role: .destructive) {
@@ -356,6 +357,7 @@ struct IconOverridesView: View {
             }
         }
         .navigationTitle("Overrides")
+        .houdiniListScreen()
         .searchable(text: $search)
         .onAppear {
             try? manager.refreshApps()
@@ -411,6 +413,7 @@ private struct OverrideSelectionView: View {
             }
         }
         .navigationTitle(app.name)
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
     }
 

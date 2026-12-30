@@ -92,6 +92,7 @@ struct FastLockXLiteView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("FastLockX Lite")
+        .houdiniListScreen()
         .onAppear { cySyncVarRW(mgr) }
     }
 

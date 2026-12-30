@@ -53,6 +53,7 @@ struct LocationServicesView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Location Services")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             enabled = cy_locationservices_enabled() != 0

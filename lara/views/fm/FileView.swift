@@ -78,6 +78,7 @@ struct santanderfileview: View {
             }
         }
         .navigationTitle(item.name)
+        .houdiniListScreen()
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always))
         .onAppear {
             load()

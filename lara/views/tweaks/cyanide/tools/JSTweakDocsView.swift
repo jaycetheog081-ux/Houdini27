@@ -68,6 +68,7 @@ struct JSTweakDocsView: View {
             .padding(16)
         }
         .navigationTitle(title)
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {

@@ -45,6 +45,7 @@ extension Entry {
         case "lara.cylinder": ("cylinder.fill", .purple)
         case "lara.gravity": ("arrow.down.to.line", .pink)
         case "lara.milkyway": ("macwindow", .indigo)
+        case "lara.mobilegoose": ("figure.walk", .orange)
         case "example.ink": ("drop.fill", .blue)
         default: ("slider.horizontal.3", .teal)
         }

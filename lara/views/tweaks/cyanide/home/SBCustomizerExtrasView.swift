@@ -73,6 +73,7 @@ struct SBCustomizerExtrasView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("SBCustomizer Extras")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

@@ -32,6 +32,7 @@ struct SwitcherAutoCloseView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Switcher Auto-Close")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

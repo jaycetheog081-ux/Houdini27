@@ -134,6 +134,7 @@ struct SystemInfoView: View {
             }
         }
         .navigationTitle("System Info")
+        .houdiniListScreen()
         .onAppear {
             refreshLocal()
             readBattery()

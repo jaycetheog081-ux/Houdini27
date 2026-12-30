@@ -83,6 +83,7 @@ struct LocationSimulatorView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Location Simulator")
+        .houdiniListScreen()
         .onAppear { cySyncVarRW(mgr) }
     }
 

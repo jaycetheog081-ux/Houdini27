@@ -17,6 +17,7 @@
 #import "CHRemote.h"
 #import "CHViewWalk.h"
 #import "CHMilkyWay.h"
+#import "CHMobileGoose.h"
 
 #ifdef __OBJC__
 

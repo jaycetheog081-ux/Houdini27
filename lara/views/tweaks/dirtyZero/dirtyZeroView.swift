@@ -28,6 +28,7 @@ struct dirtyZeroView: View {
                 ListedTweaksSection
             }
             .navigationTitle("dirtyZero")
+            .houdiniListScreen()
         }
     }
     

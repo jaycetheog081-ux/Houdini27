@@ -54,6 +54,7 @@ struct OTAView: View {
             }
         }
         .navigationTitle("OTA Updates")
+        .houdiniListScreen()
         .onAppear {
             if !otaDisabled {
                 syncStateFromPlist()

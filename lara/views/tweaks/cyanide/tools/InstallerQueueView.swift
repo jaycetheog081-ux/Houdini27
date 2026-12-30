@@ -58,6 +58,7 @@ struct InstallerQueueView: View {
             }
         }
         .navigationTitle("Queue")
+        .houdiniListScreen()
         .onChange(of: queue.showProgress) { showing in
             if showing { dismiss() }
         }
@@ -118,6 +119,7 @@ struct InstallerProgressView: View {
             }
         }
         .navigationTitle("Activity")
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {

@@ -92,6 +92,7 @@ struct DaemonManagerView: View {
             }
         }
         .navigationTitle("Daemon Manager")
+        .houdiniListScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Save") {
@@ -236,6 +237,7 @@ struct DaemonGroupView: View {
             }
         }
         .navigationTitle(group.title)
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
     }
 }

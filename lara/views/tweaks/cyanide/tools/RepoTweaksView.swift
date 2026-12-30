@@ -99,6 +99,7 @@ struct RepoTweaksView: View {
             }
         }
         .navigationTitle("RepoTweaks")
+        .houdiniListScreen()
         .onAppear {
             store.seedDefaultRepos()
         }
@@ -317,6 +318,7 @@ struct RepoTweakDetailView: View {
             }
         }
         .navigationTitle("Repo Tweak")
+        .houdiniListScreen()
         .onAppear {
             loadParams()
         }

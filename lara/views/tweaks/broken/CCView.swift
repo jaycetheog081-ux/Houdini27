@@ -19,6 +19,7 @@ struct CCView: View {
                 }
             }
             .navigationTitle("Control Center")
+            .houdiniListScreen()
         }
     }
 }

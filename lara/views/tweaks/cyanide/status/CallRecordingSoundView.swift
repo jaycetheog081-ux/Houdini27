@@ -68,6 +68,7 @@ struct CallRecordingSoundView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Call Recording Sound")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             refresh()

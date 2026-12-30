@@ -329,6 +329,7 @@ struct GestaltView: View {
                 }
             }
             .navigationTitle("MobileGestalt")
+            .houdiniListScreen()
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: {

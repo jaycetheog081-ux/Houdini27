@@ -201,6 +201,7 @@ struct CardView: View {
             }
         }
         .navigationTitle("Card Overwrite")
+        .houdiniListScreen()
         .alert("Status", isPresented: Binding(
             get: { status != nil },
             set: { presented in

@@ -52,6 +52,7 @@ struct CarPlayWithoutSiriView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("CarPlay without Siri")
+        .houdiniListScreen()
         .onAppear {
             CyanideHomeRuntime.bootstrap()
             connected = mgr.dsready ? ch_carplay_connected() : false

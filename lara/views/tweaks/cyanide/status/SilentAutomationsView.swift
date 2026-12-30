@@ -42,6 +42,7 @@ struct SilentAutomationsView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Silent Automations")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             refreshStatus()

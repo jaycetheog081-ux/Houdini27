@@ -63,10 +63,11 @@ struct LaraLoaderCapabilities: View {
             effect("Cylinder (static)", enabled: host?.plugins.cylinder != nil)
             effect("Icon corners", enabled: host?.plugins.radius != nil)
             effect("MilkyWay", enabled: host?.plugins.milkyway != nil)
+            effect("MobileGoose", enabled: host?.plugins.goose != nil)
         } header: {
             Text("Device Effects")
         } footer: {
-            Text("Icon corners changes the live Home/Dock icon radius. MilkyWay opens Mac-style floating app windows over SpringBoard, up to four apps in a 2×2 grid.")
+            Text("Icon corners changes the live Home/Dock icon radius. MilkyWay opens Mac-style floating app windows over SpringBoard, up to four apps in a 2×2 grid. MobileGoose walks a goose with HONK bubbles across the screen.")
         }
 
         Section {

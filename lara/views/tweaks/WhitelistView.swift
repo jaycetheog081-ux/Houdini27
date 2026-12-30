@@ -70,6 +70,7 @@ struct WhitelistView: View {
                 }
             }
             .navigationTitle("Whitelist")
+            .houdiniListScreen()
             .alert("Status", isPresented: .constant(status != nil)) {
                 Button("OK") { status = nil }
             } message: {

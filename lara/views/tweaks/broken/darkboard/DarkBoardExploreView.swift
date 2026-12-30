@@ -23,6 +23,7 @@ struct DarkBoardExploreView: View {
             .padding()
         }
         .navigationTitle("Explore")
+        .houdiniListScreen()
         .searchable(text: $searchTerm, prompt: "Search themes or authors")
         .refreshable {
             await gallery.loadThemes(forceRefresh: true)

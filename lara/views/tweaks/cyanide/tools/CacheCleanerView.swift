@@ -186,6 +186,7 @@ struct CacheCleanerView: View {
             }
         }
         .navigationTitle("Cache Cleaner")
+        .houdiniListScreen()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -400,6 +401,7 @@ private struct AddCleanerTargetView: View {
             }
         }
         .navigationTitle("Add Target")
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {

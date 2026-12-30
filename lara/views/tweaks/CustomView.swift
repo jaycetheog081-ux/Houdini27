@@ -53,6 +53,7 @@ struct CustomView: View {
             }
         }
         .navigationTitle("Custom Overwrite")
+        .houdiniListScreen()
         .fileImporter(
             isPresented: $showimport,
             allowedContentTypes: [.item],

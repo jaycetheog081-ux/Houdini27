@@ -66,5 +66,16 @@
       "@param:slider|mwScale|Window size|0.72",
       "@param:slider|mwRadius|Corner radius|18"
     ]
+  },
+  {
+    "version": 1,
+    "id": "lara.mobilegoose",
+    "name": "MobileGoose",
+    "author": "Houdini27 / pixelomer",
+    "summary": "Walking goose with HONK bubbles over SpringBoard",
+    "params": [
+      "@param:slider|gooseSpeed|Goose speed|1",
+      "@param:slider|gooseSize|Goose size|54"
+    ]
   }
 ]

@@ -83,6 +83,7 @@ struct ScreenTimeView: View {
             }
         }
         .navigationTitle("Screen Time")
+        .houdiniListScreen()
         .onAppear {
             if !screenTimeDisabled {
                 syncStateFromPlist()

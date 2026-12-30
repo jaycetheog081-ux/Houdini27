@@ -526,6 +526,7 @@ struct RemoteView: View {
             }
         }
         .navigationTitle(Text("Tweaks"))
+        .houdiniListScreen()
         .onDisappear {
             if freakyrunning, let proc = mgr.sbProc {
                 stopfreakydog(proc)

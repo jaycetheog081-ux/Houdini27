@@ -47,6 +47,7 @@ struct DragCoefficientView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Drag Coefficient")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

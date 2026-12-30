@@ -77,6 +77,7 @@ struct CyanideStatusHubView: View {
                 }
             }
             .navigationTitle("Cyanide Status")
+            .houdiniListScreen()
             .onAppear { cySyncVarRW(mgr) }
             .onChange(of: mgr.sbxready) { _ in cySyncVarRW(mgr) }
             .onChange(of: mgr.vfsready) { _ in cySyncVarRW(mgr) }

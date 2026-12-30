@@ -70,6 +70,7 @@ struct LiquidGlassView: View {
                 }
             }
             .navigationTitle("Liquid Glass")
+            .houdiniListScreen()
             .onAppear {
                 loadGPData()
             }

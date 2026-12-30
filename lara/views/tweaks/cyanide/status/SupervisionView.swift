@@ -75,6 +75,7 @@ struct SupervisionView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Supervision")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             refresh()

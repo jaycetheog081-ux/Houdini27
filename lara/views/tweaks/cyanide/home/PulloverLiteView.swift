@@ -66,6 +66,7 @@ struct PulloverLiteView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Pullover Lite")
+        .houdiniListScreen()
         .onAppear {
             CyanideHomeRuntime.bootstrap()
             loadSlots()
@@ -192,6 +193,7 @@ private struct PulloverAppPicker: View {
             }
             .searchable(text: $search, prompt: L("Search apps"))
             .navigationTitle("App \(slot + 1)")
+            .houdiniListScreen()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

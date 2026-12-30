@@ -65,6 +65,7 @@ struct PasscodeExploreView: View {
             PasscodeRepoView()
         }
         .navigationTitle("Explore Passcode Themes")
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchTerm, prompt: "Search themes or authors")
         .refreshable { await gallery.loadThemes(forceRefresh: true) }

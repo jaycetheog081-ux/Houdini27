@@ -55,6 +55,7 @@ struct ContentView: View {
             .background { HoudiniBackground() }
             .scrollIndicators(.hidden)
             .navigationTitle("Houdini")
+            .houdiniListScreen()
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
@@ -91,11 +92,9 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HoudiniLogo()
                 HStack(spacing: 8) {
-                    HoudiniStatusPill(title: mgr.dsready ? "Kernel Active" : "Kernel Idle", active: mgr.dsready)
-                    HoudiniStatusPill(title: (mgr.vfsready && mgr.sbxready) ? "System Ready" : "System Idle",
-                                      active: mgr.vfsready && mgr.sbxready)
-                    HoudiniStatusPill(title: mgr.rcready ? "RemoteCall On" : "RemoteCall Off",
-                                      active: mgr.rcready && mgr.sbProc?.isBroken != true,
+                    HoudiniStatusPill(title: "Kernel", active: mgr.dsready)
+                    HoudiniStatusPill(title: "System", active: mgr.vfsready && mgr.sbxready)
+                    HoudiniStatusPill(title: "Remote", active: mgr.rcready && mgr.sbProc?.isBroken != true,
                                       warning: mgr.sbProc?.isBroken == true)
                 }
                 HStack {
@@ -242,7 +241,7 @@ struct ContentView: View {
 
                 HStack(spacing: 8) {
                     HoudiniStatusPill(title: "VFS", active: mgr.vfsready)
-                    HoudiniStatusPill(title: "SBX", active: mgr.sbxready)
+                    HoudiniStatusPill(title: "Sandbox", active: mgr.sbxready)
                     if mgr.vfsattempted && mgr.vfsfailed {
                         HoudiniStatusPill(title: "VFS failed", active: false, warning: true)
                     }

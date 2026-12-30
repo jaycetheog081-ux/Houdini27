@@ -98,6 +98,7 @@ struct FontPatcherView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Font Patcher")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             refreshFonts()

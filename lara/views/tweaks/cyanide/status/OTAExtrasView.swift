@@ -76,6 +76,7 @@ struct OTAExtrasView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("OTA Updates (Extras)")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             refresh()

@@ -26,6 +26,7 @@ struct DisableIconFlyInView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Disable Icon Fly-In")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

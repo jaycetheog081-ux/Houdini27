@@ -39,6 +39,7 @@ struct KillAllAppsView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Kill All Apps")
+        .houdiniListScreen()
         .onAppear { cySyncVarRW(mgr) }
     }
 

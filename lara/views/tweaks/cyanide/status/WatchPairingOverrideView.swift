@@ -79,6 +79,7 @@ struct WatchPairingOverrideView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Watch Pairing Override")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             loadCurrent()

@@ -157,6 +157,7 @@ struct FluidityTweakView: View {
             }
         }
         .navigationTitle(L("Fluidity"))
+        .houdiniListScreen()
         .onAppear {
             controller.refreshBaselineState()
         }
@@ -268,6 +269,7 @@ struct FluidityTweakView: View {
                 }
             }
             .navigationTitle(L("Fluidity Log"))
+            .houdiniListScreen()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

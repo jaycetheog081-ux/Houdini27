@@ -61,6 +61,7 @@ struct PowercuffView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Powercuff")
+        .houdiniListScreen()
         .onAppear { cySyncVarRW(mgr) }
     }
 

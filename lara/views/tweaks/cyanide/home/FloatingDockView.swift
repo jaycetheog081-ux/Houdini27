@@ -37,6 +37,7 @@ struct FloatingDockView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("iPad Dock")
+        .houdiniListScreen()
         .onAppear {
             CyanideHomeRuntime.bootstrap()
             hasState = ch_floatingdock_has_state()

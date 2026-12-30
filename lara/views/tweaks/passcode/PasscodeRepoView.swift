@@ -83,6 +83,7 @@ struct PasscodeRepoView: View {
                 }
             }
             .navigationTitle("Passcode Repos")
+            .houdiniListScreen()
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {

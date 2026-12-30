@@ -26,6 +26,7 @@ struct AppSwitcherGridView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("App Switcher Grid")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

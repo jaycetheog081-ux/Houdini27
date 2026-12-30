@@ -106,6 +106,7 @@ struct SizeAnalyzerView: View {
             }
         }
         .navigationTitle("Size Analyzer")
+        .houdiniListScreen()
         .onAppear {
             if mgr.sbxready && entries.isEmpty { scan() }
         }

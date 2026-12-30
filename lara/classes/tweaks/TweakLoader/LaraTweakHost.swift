@@ -6,7 +6,7 @@ enum LaraEffect: Equatable, Sendable {
     case theme(String, enabled: Bool)
     case gravity(Gravity?)
     case snow(Snow?), iconBounce(Double?), cylinder(Cylinder?)
-    case iconRadius(Double?), milkyway(MilkyWay?)
+    case iconRadius(Double?), milkyway(MilkyWay?), mobileGoose(Goose?)
 
     struct Snow: Equatable, Sendable, Codable {
         let flakes: Double
@@ -22,6 +22,11 @@ enum LaraEffect: Equatable, Sendable {
     struct MilkyWay: Equatable, Sendable, Codable {
         let scale: Double
         let radius: Double
+    }
+
+    struct Goose: Equatable, Sendable, Codable {
+        let speed: Double
+        let size: Double
     }
 
     struct Gravity: Equatable, Sendable {
@@ -79,6 +84,7 @@ final class LaraTweakHost: TweakHost {
         var cylinder: LaraEffect.Cylinder?
         var radius: Double?
         var milkyway: LaraEffect.MilkyWay?
+        var goose: LaraEffect.Goose?
 
         init() {}
 
@@ -97,6 +103,10 @@ final class LaraTweakHost: TweakHost {
             if settings[.mwScale] != nil || settings[.mwRadius] != nil {
                 milkyway = .init(scale: snapshot.number(.mwScale, default: 0.72),
                                  radius: snapshot.number(.mwRadius, default: 18))
+            }
+            if settings[.gooseSpeed] != nil || settings[.gooseSize] != nil {
+                goose = .init(speed: snapshot.number(.gooseSpeed, default: 1),
+                              size: snapshot.number(.gooseSize, default: 54))
             }
         }
     }
@@ -154,7 +164,7 @@ final class LaraTweakHost: TweakHost {
         self.runner = runner
         // Reopening offline must not silently drop a pending stop.
         pendingCleanup = Set((defaults.stringArray(forKey: Self.recoveryKey) ?? [])
-            .compactMap(Setting.init(rawValue:))).intersection([.flakes, .bounce, .rotation, .radius, .mwScale])
+            .compactMap(Setting.init(rawValue:))).intersection([.flakes, .bounce, .rotation, .radius, .mwScale, .gooseSpeed])
         needsRecovery = !pendingCleanup.isEmpty
         if let data = defaults.data(forKey: Self.pluginsKey),
            let saved = try? PropertyListDecoder().decode(Plugins.self, from: data) {
@@ -292,6 +302,9 @@ final class LaraTweakHost: TweakHost {
         if pendingCleanup.contains(.mwScale) || plugins.milkyway != nextPlugins.milkyway || (newSession && nextPlugins.milkyway != nil) {
             steps.append(Step(key: nil, apply: .milkyway(nextPlugins.milkyway), undo: .milkyway(plugins.milkyway)))
         }
+        if pendingCleanup.contains(.gooseSpeed) || plugins.goose != nextPlugins.goose || (newSession && nextPlugins.goose != nil) {
+            steps.append(Step(key: nil, apply: .mobileGoose(nextPlugins.goose), undo: .mobileGoose(plugins.goose)))
+        }
 
         guard steps.isEmpty || target != nil else { throw Self.offline }
         let selection = selectedTheme
@@ -311,7 +324,7 @@ final class LaraTweakHost: TweakHost {
             if attempted.contains(where: { $0.key != nil }) {
                 for step in steps.dropFirst(attempted.count) {
                     switch step.undo {
-                    case .iconBounce(.some), .cylinder(.some), .iconRadius(.some), .milkyway(.some): undoSteps.append(step)
+                    case .iconBounce(.some), .cylinder(.some), .iconRadius(.some), .milkyway(.some), .mobileGoose(.some): undoSteps.append(step)
                     default: break
                     }
                 }
@@ -332,6 +345,7 @@ final class LaraTweakHost: TweakHost {
                     case .cylinder: cleanup.insert(.rotation)
                     case .iconRadius: cleanup.insert(.radius)
                     case .milkyway: cleanup.insert(.mwScale)
+                    case .mobileGoose: cleanup.insert(.gooseSpeed)
                     default: break
                     }
                     errors.append(error.localizedDescription)

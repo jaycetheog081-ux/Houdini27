@@ -26,6 +26,7 @@ struct ZeroBacklightFadeView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Zero Backlight Fade")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

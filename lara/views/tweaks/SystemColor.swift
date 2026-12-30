@@ -236,6 +236,7 @@ struct SystemColor: View {
                 }
             }
             .navigationTitle("SystemColors")
+            .houdiniListScreen()
             .toolbar {
                 Button {
                     apply()

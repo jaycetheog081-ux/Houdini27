@@ -103,6 +103,7 @@ struct JitView: View {
                 }
             }
             .navigationTitle("LaraJIT")
+            .houdiniListScreen()
         }
         .onAppear {
             if mgr.sbxready {

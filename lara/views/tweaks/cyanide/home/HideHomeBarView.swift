@@ -51,6 +51,7 @@ struct HideHomeBarView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Hide Home Bar")
+        .houdiniListScreen()
         .onAppear {
             hasBackup = FileManager.default.fileExists(atPath: backupURL.path)
         }

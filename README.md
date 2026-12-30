@@ -45,10 +45,20 @@ the in-app preview:
 | **Cylinder** | Static curved-column transform on Home icons with direction control. |
 | **IconBounce** | Continuous staggered bounce/wiggle animations on Home and Dock icons. |
 | **MilkyWay** | Mac-style floating app windows over SpringBoard (see below). |
+| **MobileGoose** | A walking goose emoji with periodic HONK bubbles on a transparent SpringBoard overlay. |
 
 Recipes still preview safely offline, keep draft changes until **Apply Changes**, and roll
 back through the original Lara preference/ownership rules. The Tweak Loader's existing
 SnowBoard Lite themes and imports are unchanged.
+
+### MobileGoose port
+
+**MobileGoose** is a RemoteCall port of pixelomer's walking-goose overlay. Enable the
+`lara.mobilegoose` recipe in Tweak Loader to spawn a transparent SpringBoard overlay window
+with a goose emoji walking a randomized closed loop and a pulsing **HONK!** bubble. Goose
+speed (0.25–3×) and size (30–80 pt) are recipe controls; turning the recipe off removes the
+overlay. The walk and bubble timing use Core Animation keyframes hosted in SpringBoard, so
+no app-side timer or dylib injection is needed.
 
 ### MilkyWay port
 
@@ -57,6 +67,7 @@ an iPhone or iPad show app scenes as floating Mac-style windows instead of one f
 Houdini27 adds a RemoteCall-only port as a Tweak Loader recipe (`lara.milkyway`):
 
 - Up to **four app windows** arranged in a 2×2 desktop grid (a single app is centered).
+- Windows use a proper root view controller and key-window presentation, and teardown detaches hosted scenes before releasing the windows (fixes the previous blank/crash behaviour).
 - Each window is a real titled SpringBoard `UIWindow` with a rounded purple-glass title bar
   and a close button; closing a window hides that hosted app scene.
 - Window size (`mwScale`, 45–95%) and corner radius (`mwRadius`, 8–30 pt) are recipe controls.

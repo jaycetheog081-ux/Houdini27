@@ -80,6 +80,7 @@ struct FavoritesView: View {
             }
         }
         .navigationTitle("Favorites")
+        .houdiniListScreen()
         .onAppear {
             favorites = UserDefaults.standard.stringArray(forKey: key) ?? []
         }

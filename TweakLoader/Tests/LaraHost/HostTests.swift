@@ -26,6 +26,7 @@ final class EffectLog: LaraEffectRunner {
             effects.filter {
                 if case .iconRadius = $0 { return false }
                 if case .milkyway = $0 { return false }
+                if case .mobileGoose = $0 { return false }
                 return true
             }
         }

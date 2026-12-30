@@ -131,6 +131,10 @@ bool ch_milkyway_stop(void)
     uint64_t UIApplication = r_class("UIApplication");
     uint64_t app = r_is_objc_ptr(UIApplication)
         ? r_msg2_main(UIApplication, "sharedApplication", 0, 0, 0, 0) : 0;
+    // Detach hosted scene views while the windows are still retained. Clearing
+    // the window array first would release their host views underneath the
+    // stage-strip cleanup code.
+    stagestrip_milkyway_close_all();
     if (r_is_objc_ptr(app)) {
         uint64_t wins = mw_assoc(app, "chMilkyWayWindows");
         if (r_is_objc_ptr(wins)) {
@@ -145,7 +149,6 @@ bool ch_milkyway_stop(void)
         }
         mw_set_assoc(app, "chMilkyWayWindows", 0);
     }
-    stagestrip_milkyway_close_all();
     ch_logf("[MILKYWAY] stopped");
     return true;
 }
@@ -215,7 +218,7 @@ bool ch_milkyway_apply(double windowScale, double cornerRadius, const char *spec
     if (winH < 150.0) winH = fmin(cellH - 4.0, 150.0);
     if (winH < titleH + 60.0) winH = titleH + 60.0;
 
-    uint64_t windows = r_msg2_main(r_class("NSMutableArray"), "array", 0, 0, 0, 0);
+    uint64_t windows = r_msg2_main(r_class("NSMutableArray"), "new", 0, 0, 0, 0);
     if (!r_is_objc_ptr(windows)) return false;
 
     uint64_t bg = mw_color(0.045, 0.025, 0.085, 0.98);
@@ -238,6 +241,23 @@ bool ch_milkyway_apply(double windowScale, double cornerRadius, const char *spec
         if (r_is_objc_ptr(bg)) r_msg2_main(win, "setBackgroundColor:", bg, 0, 0, 0);
         mw_style_layer(win, radius, border);
 
+        uint64_t UIViewController = r_class("UIViewController");
+        uint64_t vcAlloc = r_is_objc_ptr(UIViewController)
+            ? r_msg2_main(UIViewController, "alloc", 0, 0, 0, 0) : 0;
+        uint64_t vc = r_is_objc_ptr(vcAlloc) ? r_msg2_main(vcAlloc, "init", 0, 0, 0, 0) : 0;
+        uint64_t rootAlloc = r_is_objc_ptr(r_class("UIView"))
+            ? r_msg2_main(r_class("UIView"), "alloc", 0, 0, 0, 0) : 0;
+        double rootRect[4] = { 0.0, 0.0, winW, winH };
+        uint64_t rootView = r_is_objc_ptr(rootAlloc)
+            ? r_msg2_main_raw(rootAlloc, "initWithFrame:", rootRect, sizeof(rootRect),
+                              NULL, 0, NULL, 0, NULL, 0) : 0;
+        if (!r_is_objc_ptr(vc) || !r_is_objc_ptr(rootView)) {
+            r_msg2_main(win, "setHidden:", 1, 0, 0, 0);
+            continue;
+        }
+        r_msg2_main(vc, "setView:", rootView, 0, 0, 0);
+        r_msg2_main(win, "setRootViewController:", vc, 0, 0, 0);
+
         double contentH = winH - titleH;
         uint64_t content = r_msg2_main(r_class("UIView"), "new", 0, 0, 0, 0);
         if (!r_is_objc_ptr(content)) {
@@ -248,14 +268,14 @@ bool ch_milkyway_apply(double windowScale, double cornerRadius, const char *spec
         if (r_is_objc_ptr(clear)) r_msg2_main(content, "setBackgroundColor:", clear, 0, 0, 0);
         r_msg2_main(content, "setClipsToBounds:", 1, 0, 0, 0);
         r_msg2_main(content, "setUserInteractionEnabled:", 1, 0, 0, 0);
-        r_msg2_main(win, "addSubview:", content, 0, 0, 0);
+        r_msg2_main(rootView, "addSubview:", content, 0, 0, 0);
 
         uint64_t titleBar = r_msg2_main(r_class("UIView"), "new", 0, 0, 0, 0);
         if (r_is_objc_ptr(titleBar)) {
             mw_set_frame(titleBar, 0.0, 0.0, winW, titleH);
             if (r_is_objc_ptr(titleBg)) r_msg2_main(titleBar, "setBackgroundColor:", titleBg, 0, 0, 0);
             r_msg2_main(titleBar, "setClipsToBounds:", 1, 0, 0, 0);
-            r_msg2_main(win, "addSubview:", titleBar, 0, 0, 0);
+            r_msg2_main(rootView, "addSubview:", titleBar, 0, 0, 0);
 
             uint64_t UILabel = r_class("UILabel");
             uint64_t labelAlloc = r_is_objc_ptr(UILabel)
@@ -302,6 +322,7 @@ bool ch_milkyway_apply(double windowScale, double cornerRadius, const char *spec
             r_msg2_main(win, "setHidden:", 1, 0, 0, 0);
             continue;
         }
+        r_msg2_main(win, "makeKeyAndVisible", 0, 0, 0, 0);
         r_msg2_main(win, "setHidden:", 0, 0, 0, 0);
         r_msg2_main(windows, "addObject:", win, 0, 0, 0);
         built++;

@@ -48,6 +48,7 @@ struct GravityLiteView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Gravity Lite")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
         .onDisappear {
             if active { stop() }

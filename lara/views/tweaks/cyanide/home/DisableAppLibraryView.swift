@@ -26,6 +26,7 @@ struct DisableAppLibraryView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Disable App Library")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }
 

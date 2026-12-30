@@ -109,6 +109,7 @@ struct HiddenSettingsView: View {
             }
         }
         .navigationTitle("Hidden Settings")
+        .houdiniListScreen()
         .onAppear {
             loadAll()
         }

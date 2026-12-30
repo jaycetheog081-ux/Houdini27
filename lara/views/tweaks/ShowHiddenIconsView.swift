@@ -102,6 +102,7 @@ struct ShowHiddenIconsView: View {
             }
         }
         .navigationTitle("Show Hidden Icons")
+        .houdiniListScreen()
         .onAppear {
             loadState()
         }

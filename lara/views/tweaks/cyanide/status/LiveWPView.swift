@@ -74,6 +74,7 @@ struct LiveWPView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("LiveWP")
+        .houdiniListScreen()
         .onAppear { cySyncVarRW(mgr) }
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.movie, .video, .mpeg4Movie, .quickTimeMovie], allowsMultipleSelection: false) { result in
             switch result {

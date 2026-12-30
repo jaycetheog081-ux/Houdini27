@@ -89,5 +89,6 @@ struct CyanideToolsView: View {
             }
         }
         .navigationTitle("Cyanide Tools")
+        .houdiniListScreen()
     }
 }

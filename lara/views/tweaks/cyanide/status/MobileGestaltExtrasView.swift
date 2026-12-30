@@ -89,6 +89,7 @@ struct MobileGestaltExtrasView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("MobileGestalt Extras")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             load()

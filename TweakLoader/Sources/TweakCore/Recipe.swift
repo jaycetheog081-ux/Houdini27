@@ -10,7 +10,7 @@ public struct LoaderError: LocalizedError {
 public enum Setting: String, CaseIterable, Codable, Sendable {
     case accent, compact, dark, radius, scale, hideLabels, grayscale, columns, bounce
     case flakes, speed, snowColor, lift, rotation, reverse, gravity, tilt
-    case mwScale, mwRadius
+    case mwScale, mwRadius, gooseSpeed, gooseSize
 
     public enum Control: Equatable, Sendable {
         case toggle, color, slider(ClosedRange<Double>, Double)
@@ -30,6 +30,8 @@ public enum Setting: String, CaseIterable, Codable, Sendable {
         case .columns: return .slider(2...6, 1)
         case .mwScale: return .slider(0.45...0.95, 0.05)
         case .mwRadius: return .slider(8...30, 1)
+        case .gooseSpeed: return .slider(0.25...3, 0.25)
+        case .gooseSize: return .slider(30...80, 2)
         default: return .toggle
         }
     }

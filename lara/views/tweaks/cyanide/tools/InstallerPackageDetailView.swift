@@ -124,6 +124,7 @@ struct InstallerPackageDetailView: View {
             }
         }
         .navigationTitle(package.name)
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             guard package.kind == .repoTweak,

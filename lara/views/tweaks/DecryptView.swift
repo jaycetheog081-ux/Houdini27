@@ -80,6 +80,7 @@ struct DecryptView: View {
                 }
             }
             .navigationTitle("App Decrypt")
+            .houdiniListScreen()
         }
         .onAppear {
             set_log_callback { msg in

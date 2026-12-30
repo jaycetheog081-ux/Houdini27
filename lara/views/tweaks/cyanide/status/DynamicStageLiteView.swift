@@ -48,6 +48,7 @@ struct DynamicStageLiteView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Dynamic Stage Lite")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             running = cy_stagestrip_running()

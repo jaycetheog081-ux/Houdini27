@@ -88,6 +88,7 @@ struct UpdateCheckerView: View {
             }
         }
         .navigationTitle("Update Checker")
+        .houdiniListScreen()
         .onAppear {
             if autoCheckOnOpen {
                 checker.checkIfNeeded()

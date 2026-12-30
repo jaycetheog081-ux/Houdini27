@@ -44,6 +44,7 @@ struct LockScreenDurationView: View {
             CyanideHomeStatusBanner(text: status)
         }
         .navigationTitle("Lock Screen Duration")
+        .houdiniListScreen()
         .onAppear {
             CyanideHomeRuntime.bootstrap()
             readCurrent()

@@ -36,6 +36,7 @@ struct GestaltFileView: View {
                 }
             }
             .navigationTitle("Gestalt File")
+            .houdiniListScreen()
             .onAppear {
                 do {
                     mgCurrentDict = try NSMutableDictionary(contentsOf: URL(fileURLWithPath: mgCurrentPath), error: ())

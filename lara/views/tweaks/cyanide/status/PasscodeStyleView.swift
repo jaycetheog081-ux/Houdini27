@@ -141,6 +141,7 @@ struct PasscodeStyleView: View {
             CyanideStatusLogBox()
         }
         .navigationTitle("Passcode Style")
+        .houdiniListScreen()
         .onAppear {
             cySyncVarRW(mgr)
             refreshKeypad()

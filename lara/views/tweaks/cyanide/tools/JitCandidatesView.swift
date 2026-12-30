@@ -97,6 +97,7 @@ struct JitCandidatesView: View {
             }
         }
         .navigationTitle("JIT Enabler")
+        .houdiniListScreen()
         .onAppear {
             if mgr.sbxready && apps.isEmpty { scan() }
         }

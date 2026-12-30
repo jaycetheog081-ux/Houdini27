@@ -71,6 +71,13 @@ struct LaraSpringBoard: LaraEffectRunner {
             } else {
                 work = { _ in ch_milkyway_stop() }
             }
+        case .mobileGoose(let config):
+            name = "MobileGoose"
+            if let config {
+                work = { _ in ch_mobilegoose_apply(config.speed, config.size) }
+            } else {
+                work = { _ in ch_mobilegoose_stop() }
+            }
         case .gravity(let config):
             name = "Gravity Lite"
             let dock = d.bool(forKey: "ch_gravity_dock")

@@ -100,6 +100,7 @@ struct CyanideAppPickerView: View {
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always))
         .navigationTitle(title)
+        .houdiniListScreen()
         .toolbar {
             if allowsMultipleSelection {
                 ToolbarItem(placement: .confirmationAction) {
@@ -180,5 +181,6 @@ struct AppPickerDemoView: View {
             }
         }
         .navigationTitle("App Picker")
+        .houdiniListScreen()
     }
 }

@@ -169,6 +169,7 @@ struct FeatureFlagsView: View {
             }
         }
         .navigationTitle("Flag Flipper")
+        .houdiniListScreen()
         .searchable(
             text: $query,
             placement: .navigationBarDrawer(displayMode: .always),

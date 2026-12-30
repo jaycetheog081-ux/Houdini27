@@ -64,6 +64,7 @@ struct CyanideHomeTweaksView: View {
                 }
             }
             .navigationTitle("Cyanide Home Tweaks")
+            .houdiniListScreen()
         }
         .onAppear { CyanideHomeRuntime.bootstrap() }
     }

@@ -107,6 +107,7 @@ struct AxonLiteView: View {
             CyanideHomeStatusBanner(text: controller.status)
         }
         .navigationTitle("Axon Lite")
+        .houdiniListScreen()
         .onAppear { CyanideHomeRuntime.bootstrap() }
         .onDisappear { controller.stop() }
     }

@@ -53,6 +53,7 @@ struct PlistEditorHomeView: View {
             }
         }
         .navigationTitle("Plist Editor")
+        .houdiniListScreen()
     }
 }
 
@@ -81,6 +82,7 @@ struct PlistEditorView: View {
             }
         }
         .navigationTitle((path as NSString).lastPathComponent)
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -191,6 +193,7 @@ struct PlistContainerScreen: View {
             }
         }
         .navigationTitle(title)
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if doc.canWrite {
@@ -380,6 +383,7 @@ struct PlistValueEditorView: View {
             }
         }
         .navigationTitle(title)
+        .houdiniListScreen()
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if !loaded { loadValue() }

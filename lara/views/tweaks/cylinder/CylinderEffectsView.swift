@@ -106,6 +106,7 @@ struct CylinderEffectsView: View {
         }
         .searchable(text: $searchText, prompt: Text("Search effects"))
         .navigationTitle("Effects")
+        .houdiniListScreen()
         .sheet(item: $viewing) { effect in
             NavigationStack {
                 CylinderScriptViewerView(effect: effect, prefs: prefs, catalog: catalog)
