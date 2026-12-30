@@ -270,11 +270,11 @@ struct HoudiniInfoRow: View {
 
 struct HoudiniSectionHeader: View {
     let title: String
-    let systemImage: String
+    let icon: String
 
     var body: some View {
         HStack(spacing: 6) {
-            Image(systemName: systemImage)
+            Image(systemName: icon)
                 .font(.system(size: 12, weight: .semibold))
             Text(title)
                 .font(.system(size: 13, weight: .semibold))
