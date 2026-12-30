@@ -1,4 +1,6 @@
-# lara {{VERSION}} Beta (jacobyz211 fork)
+# Houdini27 {{VERSION}} Beta
+
+**New in this Houdini27 build:** Houdini-style lavender/violet semi-jailbreak UI across Applying, Tweaks, Settings, Logs, File Manager and Tweak Loader; live Home/Dock icon corner-radius support in IconShapes; new MilkyWay Tweak Loader recipe (Mac-style floating app windows, 1–4 apps, configurable size/corner radius, app picker in Host Controls); app display name and release IPA renamed Houdini27.
 
 **Beta warning:** This is an unsigned experimental build for research. Bugs can happen, including SpringBoard resprings, app crashes, freezes, and random reboots. Do not use it on a daily-driver phone.
 
@@ -24,7 +26,7 @@
   - SBCustomizer on iPad now skips the Dock icon count and Dock app steps, because the iPad Dock sizes itself.
 - Not ported from Beta 6: new device profiles and Terminus kernel changes (lara already has the iPhone 18,3 / iOS 27.0.1 path), iPad landscape grid field, terminal-only file tools, and the iPad Double-Tap to Lock filler.
 - App Switcher Grid: after Enable or Restore, lara asks the active switcher controller to rebuild its content view controller. On iOS 27 the grid modifier is chosen as soon as switcherStyle changes, but the old deck controller stayed in place, which could leave the switcher blank with no app cards.
-- Version bump to 2.0.4.6 (build 58).
+- Version bump to 2.1.0 (build 59).
 
 ## Still not fixed / not confirmed
 

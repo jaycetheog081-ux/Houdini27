@@ -53,6 +53,24 @@ struct LaraSpringBoard: LaraEffectRunner {
         case .cylinder(let config):
             name = "Cylinder"
             work = { _ in lara_cylinder(config != nil, config?.rotation ?? 0, config?.reverse ?? false) }
+        case .iconRadius(let radius):
+            name = "Icon corners"
+            work = { _ in lara_icon_radius(radius != nil, radius ?? 0) }
+        case .milkyway(let config):
+            name = "MilkyWay"
+            let stored = d.stringArray(forKey: "milkyway.slots") ?? []
+            let defaultApps = [
+                "com.apple.mobilesafari|Safari",
+                "com.apple.MobileSMS|Messages",
+                "com.apple.mobilenotes|Notes",
+            ]
+            let chosen = stored.filter { !$0.isEmpty }
+            let spec = (chosen.isEmpty ? defaultApps : chosen).prefix(4).joined(separator: "\n")
+            if let config {
+                work = { _ in spec.withCString { ch_milkyway_apply(config.scale, config.radius, $0) } }
+            } else {
+                work = { _ in ch_milkyway_stop() }
+            }
         case .gravity(let config):
             name = "Gravity Lite"
             let dock = d.bool(forKey: "ch_gravity_dock")

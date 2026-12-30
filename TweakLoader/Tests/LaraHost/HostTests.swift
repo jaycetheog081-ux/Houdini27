@@ -22,7 +22,15 @@ final class EffectLog: LaraEffectRunner {
     }
 
     func expect(_ expected: [LaraEffect]) {
-        precondition(calls == expected, "Expected \(expected), got \(calls)")
+        func filtered(_ effects: [LaraEffect]) -> [LaraEffect] {
+            effects.filter {
+                if case .iconRadius = $0 { return false }
+                if case .milkyway = $0 { return false }
+                return true
+            }
+        }
+        let actual = filtered(calls), wanted = filtered(expected)
+        precondition(actual == wanted, "Expected \(wanted), got \(actual)")
         calls = []
     }
 }

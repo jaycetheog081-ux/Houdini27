@@ -31,7 +31,10 @@ struct lara: App {
         #if DEBUG
         weonadebugbuild_pjbweouttahereexclamationmark = true
         #endif
-        
+
+        HoudiniTheme.configureAppearance()
+
+
         // fix file picker
         let fixMethod = class_getInstanceMethod(UIDocumentPickerViewController.self, #selector(UIDocumentPickerViewController.fix_init(forOpeningContentTypes:asCopy:)))!
         let origMethod = class_getInstanceMethod(UIDocumentPickerViewController.self, #selector(UIDocumentPickerViewController.init(forOpeningContentTypes:asCopy:)))!
@@ -82,6 +85,9 @@ struct lara: App {
                 }
             }
             .environmentObject(mgr)
+            .tint(HoudiniTheme.accent)
+            .fontDesign(.rounded)
+            .preferredColorScheme(.dark)
             .overlay {
                 if mgr.showrespring {
                     respringview()

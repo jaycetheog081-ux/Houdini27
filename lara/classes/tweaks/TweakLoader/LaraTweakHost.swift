@@ -6,6 +6,7 @@ enum LaraEffect: Equatable, Sendable {
     case theme(String, enabled: Bool)
     case gravity(Gravity?)
     case snow(Snow?), iconBounce(Double?), cylinder(Cylinder?)
+    case iconRadius(Double?), milkyway(MilkyWay?)
 
     struct Snow: Equatable, Sendable, Codable {
         let flakes: Double
@@ -16,6 +17,11 @@ enum LaraEffect: Equatable, Sendable {
     struct Cylinder: Equatable, Sendable, Codable {
         let rotation: Double
         let reverse: Bool
+    }
+
+    struct MilkyWay: Equatable, Sendable, Codable {
+        let scale: Double
+        let radius: Double
     }
 
     struct Gravity: Equatable, Sendable {
@@ -71,6 +77,8 @@ final class LaraTweakHost: TweakHost {
         var snow: LaraEffect.Snow?
         var lift: Double?
         var cylinder: LaraEffect.Cylinder?
+        var radius: Double?
+        var milkyway: LaraEffect.MilkyWay?
 
         init() {}
 
@@ -84,6 +92,11 @@ final class LaraTweakHost: TweakHost {
             if settings[.bounce] == "true" { lift = snapshot.number(.lift, default: 17) }
             if let rotation = settings[.rotation].flatMap(Double.init) {
                 cylinder = .init(rotation: rotation, reverse: settings[.reverse] == "true")
+            }
+            if let radius = settings[.radius].flatMap(Double.init) { self.radius = radius }
+            if settings[.mwScale] != nil || settings[.mwRadius] != nil {
+                milkyway = .init(scale: snapshot.number(.mwScale, default: 0.72),
+                                 radius: snapshot.number(.mwRadius, default: 18))
             }
         }
     }
@@ -141,7 +154,7 @@ final class LaraTweakHost: TweakHost {
         self.runner = runner
         // Reopening offline must not silently drop a pending stop.
         pendingCleanup = Set((defaults.stringArray(forKey: Self.recoveryKey) ?? [])
-            .compactMap(Setting.init(rawValue:))).intersection([.flakes, .bounce, .rotation])
+            .compactMap(Setting.init(rawValue:))).intersection([.flakes, .bounce, .rotation, .radius, .mwScale])
         needsRecovery = !pendingCleanup.isEmpty
         if let data = defaults.data(forKey: Self.pluginsKey),
            let saved = try? PropertyListDecoder().decode(Plugins.self, from: data) {
@@ -273,6 +286,12 @@ final class LaraTweakHost: TweakHost {
         if pendingCleanup.contains(.rotation) || plugins.cylinder != nextPlugins.cylinder || (refreshIcons && nextPlugins.cylinder != nil) {
             steps.append(Step(key: nil, apply: .cylinder(nextPlugins.cylinder), undo: .cylinder(plugins.cylinder)))
         }
+        if pendingCleanup.contains(.radius) || plugins.radius != nextPlugins.radius || (refreshIcons && nextPlugins.radius != nil) {
+            steps.append(Step(key: nil, apply: .iconRadius(nextPlugins.radius), undo: .iconRadius(plugins.radius)))
+        }
+        if pendingCleanup.contains(.mwScale) || plugins.milkyway != nextPlugins.milkyway || (newSession && nextPlugins.milkyway != nil) {
+            steps.append(Step(key: nil, apply: .milkyway(nextPlugins.milkyway), undo: .milkyway(plugins.milkyway)))
+        }
 
         guard steps.isEmpty || target != nil else { throw Self.offline }
         let selection = selectedTheme
@@ -292,7 +311,7 @@ final class LaraTweakHost: TweakHost {
             if attempted.contains(where: { $0.key != nil }) {
                 for step in steps.dropFirst(attempted.count) {
                     switch step.undo {
-                    case .iconBounce(.some), .cylinder(.some): undoSteps.append(step)
+                    case .iconBounce(.some), .cylinder(.some), .iconRadius(.some), .milkyway(.some): undoSteps.append(step)
                     default: break
                     }
                 }
@@ -311,6 +330,8 @@ final class LaraTweakHost: TweakHost {
                     case .snow: cleanup.insert(.flakes)
                     case .iconBounce: cleanup.insert(.bounce)
                     case .cylinder: cleanup.insert(.rotation)
+                    case .iconRadius: cleanup.insert(.radius)
+                    case .milkyway: cleanup.insert(.mwScale)
                     default: break
                     }
                     errors.append(error.localizedDescription)

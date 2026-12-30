@@ -50,6 +50,9 @@ struct CreditsView: View {
                 LinkCreditCell(name: "kolbicz", description: "Cyanide tweak ports (AGPL-3.0)", url: "https://github.com/kolbicz/Cyanide") {
                     LinkCreditIcon(url: "https://github.com/kolbicz.png")
                 }
+                LinkCreditCell(name: "34306 / akusio", description: "MilkyWayReborn / MilkyWay2 — Mac-style app windows port", url: "https://github.com/34306/MilkyWayReborn") {
+                    LinkCreditIcon(url: "https://github.com/34306.png")
+                }
                 LinkCreditCell(name: "d1y", description: "cyanide-ios adaptations (StatBar, NSBar, NiceBar, SnowBoard, LiveWP)", url: "https://github.com/d1y/cyanide-ios") {
                     LinkCreditIcon(url: "https://github.com/d1y.png")
                 }

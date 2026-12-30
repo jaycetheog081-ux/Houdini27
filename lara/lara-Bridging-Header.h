@@ -23,6 +23,7 @@
 #import "ota.h"
 #import "screentime.h"
 #import "classes/cyanide_home/CHome.h"
+#import "classes/cyanide_home/CHMilkyWay.h"
 #import "classes/TweakLoader.h"
 void cy_clear_external_proc(void);
 void cy_clear_external_proc_preserving_theme(bool preserveTheme);

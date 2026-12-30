@@ -1535,3 +1535,74 @@ bool ch_layout_restore_in_session(void)
     return ch_layout_apply_in_session(0.0, 0.0, 0.0, 0.0,
                                              0.0, 0.0, 1.0, 1.0);
 }
+
+// IconShapes corner-radius support. The live icon image info already carries
+// the user's Home-scale size; change only its continuousCornerRadius, push it
+// to both the layout configurations and every visible app icon view, and keep
+// widgets/folders/pods untouched. Turning the recipe off restores the stock
+// radius scaled to the current icon size.
+static bool rc_apply_icon_info_to_views(uint64_t cfg, uint64_t *views, int count,
+                                        bool skipDock, RC_SBIconImageInfo *info)
+{
+    uint64_t clsInv = r_class("NSInvocation");
+    bool cfgOK = rc_set_icon_info_on(cfg, clsInv, info, true);
+    RCResizeCtx ctx;
+    rc_resize_ctx_init(&ctx, clsInv, info);
+    int total = 0;
+    int touched = 0;
+    for (int i = 0; i < count; i++) {
+        if (!views[i]) continue;
+        if (skipDock && rc_safe_msg(views[i], "isDock", 0, 0, 0, 0)) continue;
+        touched += rc_refresh_list_view(&ctx, views[i], &total);
+    }
+    rc_resize_ctx_destroy(&ctx);
+    return cfgOK && (total == 0 || touched == total);
+}
+
+bool ch_layout_icon_radius_in_session(double radius, bool enabled)
+{
+    if (enabled && (radius < 0.0 || radius > 30.0)) return false;
+    uint64_t ctrl = rc_icon_controller();
+    if (!ctrl) return false;
+    uint64_t mgr = rc_icon_manager_for(ctrl);
+    if (!mgr) return false;
+    ch_layout_prepare_device_info();
+
+    RC_SBIconImageInfo expected = rc_expected_native_icon_info();
+    uint64_t cfg = rc_root_layout_config(ctrl, mgr);
+    if (!cfg) return false;
+    RC_SBIconImageInfo rootInfo = {0};
+    if (!rc_read_icon_info(cfg, &rootInfo)) {
+        rootInfo = expected;
+        rootInfo.cornerRadius = expected.cornerRadius;
+    }
+    double scaleFactor = expected.width > 0.0 ? rootInfo.width / expected.width : 1.0;
+    if (!(scaleFactor > 0.2 && scaleFactor < 2.5)) scaleFactor = 1.0;
+    double restored = expected.cornerRadius * scaleFactor;
+    double target = enabled ? radius : restored;
+    if (target < 0.0) target = 0.0;
+    if (target > 50.0) target = 50.0;
+    rootInfo.cornerRadius = target;
+
+    enum { LV_CAP = 64 };
+    uint64_t lvs[LV_CAP];
+    int nlv = rc_collect_home_list_views(mgr, lvs, LV_CAP, "ICONRADIUS");
+    bool rootOK = rc_apply_icon_info_to_views(cfg, lvs, nlv, true, &rootInfo);
+
+    bool dockOK = true;
+    uint64_t dock = rc_dock_list_view(ctrl, mgr);
+    if (dock) {
+        uint64_t dockLayout = rc_safe_msg(dock, "layout", 0, 0, 0, 0);
+        uint64_t dockCfg = dockLayout ? rc_safe_msg(dockLayout, "layoutConfiguration", 0, 0, 0, 0) : 0;
+        if (dockCfg) {
+            RC_SBIconImageInfo dockInfo = {0};
+            if (!rc_read_icon_info(dockCfg, &dockInfo)) dockInfo = rootInfo;
+            dockInfo.cornerRadius = target;
+            uint64_t dockViews[1] = { dock };
+            dockOK = rc_apply_icon_info_to_views(dockCfg, dockViews, 1, false, &dockInfo);
+        }
+    }
+    ch_logf("[ICONRADIUS] enabled=%d radius=%.1f restored=%.1f rootOK=%d dockOK=%d views=%d\n",
+            enabled ? 1 : 0, target, restored, rootOK ? 1 : 0, dockOK ? 1 : 0, nlv);
+    return rootOK && dockOK;
+}

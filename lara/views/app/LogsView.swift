@@ -41,6 +41,7 @@ struct LogsView: View {
                 }
             }
             .navigationTitle("Logs")
+            .houdiniListScreen()
             .toolbar {
                 ToolbarItemGroup(placement: .navigationBarTrailing) {
                     ShareLink(item: logsURL) {

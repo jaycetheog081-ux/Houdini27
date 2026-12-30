@@ -30,6 +30,7 @@ work offline when no device operation is required. Use **Apply** or
 | --- | --- | --- |
 | `scale` | Home Layout Extras applies the Home scale with the existing padding and Dock scale | 0.5–1.5, rounded to whole percentages. On iOS 26 uses shared layout config (with page fallback); on iOS 27 uses `iconContentScale` + `adjustedIconContentScaleToFit`. |
 | `columns` | SBCustomizer applies the grid with the current row and Dock counts | 3–6. No page arrangement or automatic Dock placement. A refresh may be needed. |
+| `radius` | Live Home/Dock icon corner radius via `SBIconImageInfo` (restores stock radius scaled to current icon size on disable) | 0–30 pt, rounded to half points. |
 | `hideLabels` | SBCustomizer hides/shows Home labels (`_shouldShowLabel` swizzle on iOS < 18, `setShowsLabels:` + live icon view update on iOS 18+) | Restores swizzle, `showsLabels`, and visible icon views when turned off. |
 | `flakes` with optional `speed`, `snowColor` | Snow replaces the named emitter on the Home window. | The flake count controls density. Speed changes motion, lifetime and emission together. The color tints the original sprite. |
 | `bounce` with optional `lift` | IconBounce adds a continuous staggered bounce and wiggle to Home and available Dock icons. | False removes both animations. A lift of 17 gives 2.4 points of travel. The preview bounces on tap. |

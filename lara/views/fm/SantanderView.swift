@@ -45,16 +45,22 @@ struct SantanderView: View {
                 santanderroot(startpath: startpath, readsbx: readsbx, writevfs: writevfs)
             } else {
                 NavigationStack {
-                    VStack {
+                    VStack(spacing: 14) {
                         Image(systemName: "externaldrive.trianglebadge.exclamationmark")
-                            .imageScale(.large)
+                            .font(.system(size: 42, weight: .bold))
+                            .foregroundStyle(HoudiniTheme.accentBright)
                         Text("File Manager Not Ready!")
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
                         Text("Go back to the homepage, click Run Exploit, and then click Initialize System.")
                             .multilineTextAlignment(.center)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(HoudiniTheme.secondaryText)
                     }
+                    .padding(24)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background { HoudiniBackground() }
                 }
+                .houdiniScreen()
             }
         }
     }

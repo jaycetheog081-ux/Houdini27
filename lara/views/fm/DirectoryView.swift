@@ -213,6 +213,7 @@ struct santanderdirview: View {
             }
         }
         .navigationTitle(item.path == "/" ? "/" : item.name)
+        .houdiniListScreen()
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always))
         .onAppear {
             syncsettings()

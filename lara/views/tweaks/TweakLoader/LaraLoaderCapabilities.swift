@@ -4,10 +4,13 @@ import TweakCore
 struct LaraLoaderCapabilities: View {
     @ObservedObject var session: LoaderSession
     @ObservedObject private var mgr = laramgr.shared
+    @ObservedObject private var themeManager = IconThemeManager.shared
     let copyIcons: (IconTheme) async throws -> String
     @State private var copying = false
     @State private var receipt: String?
     @State private var failure: String?
+    @State private var pickingMilky = false
+    @State private var milkySlots: [String] = []
 
     private var selectionName: String {
         var name = cyCStringBuffer()
@@ -58,10 +61,56 @@ struct LaraLoaderCapabilities: View {
             effect("Snow", enabled: host?.plugins.snow != nil)
             effect("IconBounce", enabled: host?.plugins.lift != nil)
             effect("Cylinder (static)", enabled: host?.plugins.cylinder != nil)
+            effect("Icon corners", enabled: host?.plugins.radius != nil)
+            effect("MilkyWay", enabled: host?.plugins.milkyway != nil)
         } header: {
             Text("Device Effects")
         } footer: {
-            Text("IconBounce runs continuously on Home. Cylinder curves icons on each page. Gravity maps drop and tilt to force and angle.")
+            Text("Icon corners changes the live Home/Dock icon radius. MilkyWay opens Mac-style floating app windows over SpringBoard, up to four apps in a 2×2 grid.")
+        }
+
+        Section {
+            LabeledContent("Apps", value: "\(milkySlots.filter { !$0.isEmpty }.count) / 4")
+            ForEach(milkySlots.filter { !$0.isEmpty }, id: \.self) { raw in
+                Text(raw.split(separator: "|").last.map(String.init) ?? raw)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Button {
+                loadMilkySlots()
+                pickingMilky = true
+            } label: {
+                Label("Choose MilkyWay apps", systemImage: "macwindow")
+                    .frame(minHeight: 44, alignment: .leading)
+            }
+        } header: {
+            Text("MilkyWay")
+        } footer: {
+            Text("Pick up to four apps. MilkyWay is enabled by the MilkyWay recipe above; after changing apps reapply the saved configuration from Host Controls.")
+        }
+        .onAppear {
+            loadMilkySlots()
+            try? themeManager.refreshApps()
+        }
+        .sheet(isPresented: $pickingMilky) {
+            NavigationStack {
+                CyanideAppPickerView(title: "MilkyWay Apps",
+                                     footer: "Choose up to four apps to host in floating Mac-style windows.",
+                                     selected: milkySlots.compactMap { raw in
+                                         raw.firstIndex(of: "|").map { String(raw[..<$0]) }
+                                     },
+                                     allowsMultipleSelection: true) { chosen in
+                    let names = Dictionary(uniqueKeysWithValues: themeManager.installedApps.map {
+                        ($0.bundleIdentifier, $0.name)
+                    })
+                    let rows = chosen.prefix(4).map { bid in
+                        "\(bid)|\(names[bid] ?? bid)"
+                    }
+                    milkySlots = Array(rows)
+                    UserDefaults.standard.set(milkySlots, forKey: "milkyway.slots")
+                }
+            }
+            .preferredColorScheme(.dark)
         }
 
         Section {
@@ -129,6 +178,10 @@ struct LaraLoaderCapabilities: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    private func loadMilkySlots() {
+        milkySlots = UserDefaults.standard.stringArray(forKey: "milkyway.slots") ?? []
     }
 
     private func effect(_ name: String, enabled: Bool) -> some View {

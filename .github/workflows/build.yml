@@ -94,7 +94,7 @@ jobs:
           BUILD: ${{ steps.app_version.outputs.build }}
         run: |
           set -euo pipefail
-          IPA="build/lara-f2-${VERSION}.ipa"
+          IPA="Houdini27-${VERSION}.ipa"
           mv build/lara.ipa "$IPA"
           sha256sum "$IPA" > "${IPA}.sha256"
           ls -lh "$IPA"
@@ -110,8 +110,8 @@ jobs:
           VERSION="${{ steps.app_version.outputs.version }}"
           TAG="v${VERSION}-beta"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "lara ${VERSION} Beta (unsigned IPA)" --notes-file release_notes.txt --prerelease
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "Houdini27 ${VERSION} Beta (unsigned IPA)" --notes-file release_notes.txt --prerelease
             gh release upload "$TAG" "$IPA" "${IPA}.sha256" --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG" "$IPA" "${IPA}.sha256" --repo "$GITHUB_REPOSITORY" --title "lara ${VERSION} Beta (unsigned IPA)" --notes-file release_notes.txt --prerelease
+            gh release create "$TAG" "$IPA" "${IPA}.sha256" --repo "$GITHUB_REPOSITORY" --title "Houdini27 ${VERSION} Beta (unsigned IPA)" --notes-file release_notes.txt --prerelease
           fi

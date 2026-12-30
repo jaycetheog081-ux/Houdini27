@@ -192,7 +192,7 @@ struct SettingsView: View {
                 #endif
             }
             .navigationTitle("Settings")
-
+            .houdiniListScreen()
         }
     }
     

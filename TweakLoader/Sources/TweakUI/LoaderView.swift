@@ -43,9 +43,9 @@ private enum Sheet: Identifiable {
 
     private var statusColor: Color {
         if !session.host.isAvailable || session.hasUnappliedChanges || session.applied == nil {
-            return .orange
+            return TweakTheme.orange
         }
-        return .green
+        return TweakTheme.green
     }
 
     private var canApply: Bool {
@@ -95,7 +95,10 @@ private enum Sheet: Identifiable {
             .frame(maxWidth: 1120)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .background { Color(uiColor: .systemGroupedBackground).ignoresSafeArea() }
+        .background { TweakBackdrop() }
+        .fontDesign(.rounded)
+        .tint(TweakTheme.accent)
+        .preferredColorScheme(.dark)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if session.hasUnappliedChanges {
                 applyBar
@@ -178,9 +181,10 @@ private enum Sheet: Identifiable {
             Button { sheet = .host } label: {
                 Image(systemName: "iphone")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground), in: Circle())
+                    .background(Color.white.opacity(0.10), in: Circle())
+                    .overlay(Circle().strokeBorder(TweakTheme.stroke, lineWidth: 1))
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
@@ -227,9 +231,10 @@ private enum Sheet: Identifiable {
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground), in: Circle())
+                    .background(Color.white.opacity(0.10), in: Circle())
+                    .overlay(Circle().strokeBorder(TweakTheme.stroke, lineWidth: 1))
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
@@ -245,7 +250,8 @@ private enum Sheet: Identifiable {
                     .font(.body.weight(.bold))
                     .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
-                    .background(Color.accentColor, in: Circle())
+                    .background(TweakTheme.gradient, in: Circle())
+                    .shadow(color: TweakTheme.accent.opacity(0.5), radius: 8, y: 3)
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
@@ -286,8 +292,8 @@ private enum Sheet: Identifiable {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(.regularMaterial)
-        .overlay(alignment: .top) { Divider() }
+        .background(.ultraThinMaterial)
+        .overlay(alignment: .top) { Rectangle().fill(TweakTheme.stroke).frame(height: 0.5) }
     }
 
     private var preview: some View {
@@ -330,6 +336,15 @@ private enum Sheet: Identifiable {
                         } header: {
                             Color.clear.frame(height: 0)
                         }
+                        .listRowBackground(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(TweakTheme.card)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                        .strokeBorder(TweakTheme.stroke, lineWidth: 0.5)
+                                )
+                                .padding(.vertical, 2)
+                        )
                     }
                 }
                 .listStyle(.insetGrouped)
@@ -382,6 +397,11 @@ private enum Sheet: Identifiable {
                 controls()
             }
             .environment(\.defaultMinListRowHeight, 48)
+            .scrollContentBackground(.hidden)
+            .background { TweakBackdrop() }
+            .fontDesign(.rounded)
+            .tint(TweakTheme.accent)
+            .preferredColorScheme(.dark)
             .navigationTitle("Host Controls")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Done") { sheet = nil } }

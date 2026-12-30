@@ -16,6 +16,7 @@
 #import <stdint.h>
 #import "CHRemote.h"
 #import "CHViewWalk.h"
+#import "CHMilkyWay.h"
 
 #ifdef __OBJC__
 
@@ -146,6 +147,7 @@ bool ch_sbcustomizer_apply(int dockIcons, int hsCols, int hsRows, bool hideLabel
                            bool autoDockApp, const char *dockAppBundleID);
 int ch_sbcustomizer_hide_home_labels(void);
 bool ch_sbcustomizer_set_home_labels_hidden(bool hidden);
+bool ch_layout_icon_radius_in_session(double radius, bool enabled);
 int ch_sbcustomizer_swizzle_home_labels_hidden(void);
 int ch_sbcustomizer_restore_home_labels(void);
 int ch_sbcustomizer_home_labels_hook_active(void);

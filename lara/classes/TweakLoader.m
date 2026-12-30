@@ -360,3 +360,9 @@ bool lara_cylinder(bool enabled, double rotation, bool reverse) {
     r_release(key);
     return ok;
 }
+
+bool lara_icon_radius(bool enabled, double radius) {
+    if (enabled && !(radius >= 0.0 && radius <= 30.0)) return false;
+    ch_layout_prepare_device_info();
+    return ch_layout_icon_radius_in_session(radius, enabled);
+}

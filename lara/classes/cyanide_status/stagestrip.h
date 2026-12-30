@@ -37,4 +37,10 @@ bool stagestrip_pullover_open(const char *bid, uint64_t parentView,
                               double x, double y, double w, double h);
 void stagestrip_pullover_close(void);
 
+// MilkyWay: up to four independent floating app windows, one slot each.
+bool stagestrip_milkyway_open(int slot, const char *bid, uint64_t parentView,
+                              double x, double y, double w, double h);
+void stagestrip_milkyway_close(int slot);
+void stagestrip_milkyway_close_all(void);
+
 #endif

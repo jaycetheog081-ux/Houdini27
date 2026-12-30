@@ -6579,3 +6579,119 @@ bool stagestrip_pullover_open(const char *bid, uint64_t parentView,
     printf("[PULLOVER] attached bid=%s view=0x%llx\n", gPullBid, view);
     return true;
 }
+
+// ---------------------------------------------------------------------------
+// MilkyWay: host up to four independent app scenes at once in caller-owned
+// SpringBoard window views. Mirrors the single Pullover host but keeps one
+// host view/scene per slot so Mac-style windows can live side by side.
+// ---------------------------------------------------------------------------
+
+static uint64_t gMilkyHostView[kStripMaxSlotsHard] = {0};
+static uint64_t gMilkyHandle[kStripMaxSlotsHard] = {0};
+static uint64_t gMilkyScene[kStripMaxSlotsHard] = {0};
+static char     gMilkyBid[kStripMaxSlotsHard][128] = {{0}};
+
+void stagestrip_milkyway_close(int slot)
+{
+    if (slot < 0 || slot >= kStripMaxSlotsHard) return;
+    if (r_is_objc_ptr(gMilkyHostView[slot])) {
+        r_msg2_main(gMilkyHostView[slot], "setHidden:", 1, 0, 0, 0);
+        r_msg2_main(gMilkyHostView[slot], "removeFromSuperview", 0, 0, 0, 0);
+        stagestrip_cleanup_host_view(gMilkyHostView[slot]);
+    }
+    if (r_is_objc_ptr(gMilkyScene[slot]))
+        stagestrip_invalidate_live_rendering_for_scene(gMilkyScene[slot]);
+    gMilkyHostView[slot] = 0;
+    gMilkyHandle[slot] = 0;
+    gMilkyScene[slot] = 0;
+    gMilkyBid[slot][0] = '\0';
+}
+
+void stagestrip_milkyway_close_all(void)
+{
+    for (int i = 0; i < kStripMaxSlotsHard; i++) stagestrip_milkyway_close(i);
+    stagestrip_reset_scene_manager_cache();
+    printf("[MILKYWAY] closed all slots\n");
+}
+
+bool stagestrip_milkyway_open(int slot, const char *bid, uint64_t parentView,
+                              double x, double y, double w, double h)
+{
+    (void)x; (void)y;
+    if (slot < 0 || slot >= kStripMaxSlotsHard) return false;
+    if (!bid || !*bid || !r_is_objc_ptr(parentView)) return false;
+    if (w < 80.0) w = 80.0;
+    if (h < 80.0) h = 80.0;
+
+    stagestrip_milkyway_close(slot);
+    stagestrip_reset_scene_manager_cache();
+
+    StripScenePick pick;
+    memset(&pick, 0, sizeof(pick));
+    if (!stagestrip_find_live_pick_for_bid(bid, &pick)) {
+        uint64_t bidStr = r_nsstr_retained(bid);
+        if (!r_is_objc_ptr(bidStr)) return false;
+        uint64_t addr = stagestrip_resolve_launch_addr();
+        uint64_t workerOk = addr
+            ? r_dlsym_call(R_TIMEOUT, "SBSLaunchApplicationWithIdentifier",
+                           bidStr, 1, 0, 0, 0, 0, 0, 0)
+            : 0;
+        bool launched = (workerOk & 0xff) != 0;
+        if (!launched && stagestrip_ensure_open_method() && r_sel("cyanideStageStripOpen:")) {
+            uint64_t mainOk = r_msg2_main(bidStr, "cyanideStageStripOpen:", 1, 0, 0, 0);
+            launched = (mainOk & 0xff) != 0;
+        }
+        r_msg2_main(bidStr, "release", 0, 0, 0, 0);
+        printf("[MILKYWAY] launch suspended bid=%s ok=%d\n", bid, launched ? 1 : 0);
+        if (!launched) return false;
+
+        bool found = false;
+        for (int attempt = 0; attempt < 18; attempt++) {
+            usleep(160000);
+            if (stagestrip_find_live_pick_for_bid(bid, &pick)) { found = true; break; }
+        }
+        if (!found) {
+            printf("[MILKYWAY] no scene for bid=%s after launch\n", bid);
+            return false;
+        }
+    }
+
+    printf("[MILKYWAY] host slot=%d bid=%s handle=0x%llx scene=0x%llx size=%.0fx%.0f\n",
+           slot, pick.bid, pick.handle, pick.scene, w, h);
+
+    stagestrip_prepare_handle_for_stage(pick.handle, slot, pick.bid);
+    if (r_is_objc_ptr(pick.scene)) {
+        stagestrip_force_external_foreground_scene(pick.scene, pick.handle, pick.bid);
+        stagestrip_set_scene_foreground_via_updater(pick.scene, slot, pick.bid);
+        stagestrip_assert_live_rendering_for_scene(pick.scene, pick.bid);
+    }
+
+    uint64_t view = stagestrip_handle_make_view(pick.handle, w, h);
+    if (!r_is_objc_ptr(view))
+        view = stagestrip_make_medusa_scene_view(pick.handle, slot, w, h);
+    if (!r_is_objc_ptr(view))
+        view = stagestrip_make_direct_scene_view(pick.handle, w, h);
+    if (!r_is_objc_ptr(view))
+        view = stagestrip_make_scene_layer_host_view(pick.scene, pick.bid, w, h);
+    if (!r_is_objc_ptr(view)) {
+        printf("[MILKYWAY] no scene view for bid=%s\n", pick.bid);
+        return false;
+    }
+
+    stagestrip_send_rect(view, "setFrame:", 0.0, 0.0, w, h);
+    r_msg2_main(view, "setClipsToBounds:", 1, 0, 0, 0);
+    r_msg2_main(view, "setUserInteractionEnabled:", 1, 0, 0, 0);
+    stagestrip_enable_interaction_tree(view, 6);
+    r_msg2_main(parentView, "addSubview:", view, 0, 0, 0);
+    if (!r_last_main_ok()) {
+        printf("[MILKYWAY] addSubview failed bid=%s\n", pick.bid);
+        return false;
+    }
+    gMilkyHostView[slot] = view;
+    gMilkyHandle[slot] = pick.handle;
+    gMilkyScene[slot] = pick.scene;
+    strncpy(gMilkyBid[slot], pick.bid, sizeof(gMilkyBid[slot]) - 1);
+    gMilkyBid[slot][sizeof(gMilkyBid[slot]) - 1] = '\0';
+    printf("[MILKYWAY] attached slot=%d bid=%s view=0x%llx\n", slot, gMilkyBid[slot], view);
+    return true;
+}
